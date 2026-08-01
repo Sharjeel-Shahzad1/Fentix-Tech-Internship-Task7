@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Registration System built with HTML, CSS, Bootstrap 5, and Vanilla JavaScript." />
+  <title>Student Registration System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
+        <span class="brand-mark">SR</span>
+        Student Registration System
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#register-section">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="#records-section">Records</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero-section py-5">
+      <div class="container py-3 py-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="hero-badge mb-3 d-inline-flex align-items-center gap-2">Professional Student Management</span>
+            <h1 class="display-5 fw-bold text-white mb-3">Register, manage, search, and update student records with ease.</h1>
+            <p class="lead text-white-75 mb-4">A responsive, beginner-friendly Student Registration System with live validation, local storage, dynamic table rendering, editing, deleting, and smart search.</p>
+            <div class="hero-stats d-flex flex-wrap gap-3">
+              <div class="hero-stat-card">
+                <span class="stat-label">Total Students</span>
+                <span class="stat-value" id="studentCount">0</span>
+              </div>
+              <div class="hero-stat-card">
+                <span class="stat-label">Status</span>
+                <span class="stat-value text-success">Live</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-visual card-glass p-4 p-lg-5">
+              <h2 class="h4 fw-semibold text-white mb-3">What this system includes</h2>
+              <ul class="feature-list mb-0">
+                <li>Responsive Bootstrap 5 UI</li>
+                <li>Live form validation</li>
+                <li>Search and sort tools</li>
+                <li>Local storage persistence</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5" id="register-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-xl-10">
+            <div id="alertContainer" class="mb-4" aria-live="polite" aria-atomic="true"></div>
+            <div class="card registration-card shadow-lg border-0">
+              <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                  <div>
+                    <h2 class="h3 fw-bold mb-1">Student Registration Form</h2>
+                    <p class="text-muted mb-0">Complete the form below to add a student to the records table.</p>
+                  </div>
+                  <div class="text-md-end">
+                    <span class="badge rounded-pill text-bg-primary px-3 py-2">Bootstrap 5</span>
+                    <span class="badge rounded-pill text-bg-success px-3 py-2 ms-1">Vanilla JS</span>
+                  </div>
+                </div>
+
+                <form id="studentForm" novalidate>
+                  <input type="hidden" id="studentId" />
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="fullName" class="form-label">Full Name</label>
+                      <input type="text" class="form-control form-control-lg" id="fullName" placeholder="Enter full name" autocomplete="name" />
+                      <div class="d-flex justify-content-between align-items-center mt-1">
+                        <small class="text-muted">Use alphabets and spaces only.</small>
+                        <small id="nameCounter" class="counter-text">0/50</small>
+                      </div>
+                      <div class="invalid-feedback d-block" id="fullNameError"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="emailAddress" class="form-label">Email Address</label>
+                      <input type="email" class="form-control form-control-lg" id="emailAddress" placeholder="name@example.com" autocomplete="email" />
+                      <div class="invalid-feedback d-block" id="emailError"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="phoneNumber" class="form-label">Phone Number</label>
+                      <input type="tel" class="form-control form-control-lg" id="phoneNumber" placeholder="03XXXXXXXXX" inputmode="numeric" autocomplete="tel" />
+                      <small class="text-muted">Pakistani mobile format, 11 digits, starting with 03.</small>
+                      <div class="invalid-feedback d-block" id="phoneError"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="courseName" class="form-label">Course Name</label>
+                      <select class="form-select form-select-lg" id="courseName">
+                        <option value="">Select Course</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Frontend Development">Frontend Development</option>
+                        <option value="Backend Development">Backend Development</option>
+                        <option value="Full Stack Development">Full Stack Development</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Machine Learning">Machine Learning</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                        <option value="Mobile App Development">Mobile App Development</option>
+                      </select>
+                      <div class="invalid-feedback d-block" id="courseError"></div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+                    <button type="submit" id="submitBtn" class="btn btn-primary btn-lg px-4 flex-grow-1">
+                      Register Student
+                    </button>
+                    <button type="reset" id="resetBtn" class="btn btn-outline-secondary btn-lg px-4">
+                      Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4 py-lg-5" id="records-section">
+      <div class="container">
+        <div class="card records-card shadow-lg border-0">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+              <div>
+                <h2 class="h3 fw-bold mb-1">Student Records</h2>
+                <p class="text-muted mb-0">Search, sort, edit, or delete records in real time.</p>
+              </div>
+              <div class="record-tools d-flex flex-column flex-md-row gap-3">
+                <div class="search-wrap">
+                  <label for="searchInput" class="form-label visually-hidden">Search student records</label>
+                  <input type="search" id="searchInput" class="form-control" placeholder="Search by name, email, or course" />
+                </div>
+                <div class="sort-wrap">
+                  <label for="sortSelect" class="form-label visually-hidden">Sort records by name</label>
+                  <select id="sortSelect" class="form-select">
+                    <option value="default">Sort by Name</option>
+                    <option value="asc">Name A to Z</option>
+                    <option value="desc">Name Z to A</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Full Name</th>
+                    <th scope="col">Email Address</th>
+                    <th scope="col">Phone Number</th>
+                    <th scope="col">Course Name</th>
+                    <th scope="col" class="text-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                  <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">No Student Registered Yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4 mt-4">
+    <div class="container text-center">
+      <p class="mb-0">Student Registration System built with HTML, CSS, Bootstrap 5, and Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
